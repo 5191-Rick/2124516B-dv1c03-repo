@@ -2,65 +2,65 @@ pipeline {
     agent any
 
     stages {
-        stage('2125416B-S1') {
+        stage('2124516b-S1') {
             steps {
-                echo "2124516B-S1: Release environment is ready."
+                echo "2124516b-S1: Release environment is ready."
             }
         }
 
-        stage('2125416B-S2') {
+        stage('2124516b-S2') {
             steps {
-                echo "2124516B-S2: Release Windows checked - Continue the pipeline"
+                echo "2124516b-S2: Release Windows checked - Continue the pipeline"
             }
         }
 
-        stage('2125416B-S3') {
+        stage('2124516b-S3') {
             steps {
                 script {
          
-                    bat "docker rm -f 2124516B-web-server || true"
+                    bat "docker rm -f 2124516b-web-server || true"
           
-                    bat "docker run -dit --name 2124516B-web-server -p 32700:80 2124516B-temp-server-image"
-                    echo "2125416B-S3: Web Server is setup and running"
+                    bat "docker run -dit --name 2124516b-web-server -p 32700:80 2124516b-temp-server-image"
+                    echo "2124516b-S3: Web Server is setup and running"
                 }
             }
         }
 
-        stage('2125416B-Parallel S4') {
+        stage('2124516b-Parallel S4') {
             parallel {
-                stage('2124516B-S4A') {
+                stage('2124516b-S4A') {
                     steps {
-                        echo "2124516B-S4A: SQL Injection (SQLi) Test – Report Generated"
+                        echo "2124516b-S4A: SQL Injection (SQLi) Test – Report Generated"
                     }
                 }
-                stage('2125416B-S4B') {
+                stage('2124516b-S4B') {
                     steps {
-                        echo "2124516B-S4B: Cross-Site Scripting (XSS) Test – Report Generated"
+                        echo "2124516b-S4B: Cross-Site Scripting (XSS) Test – Report Generated"
                     }
                 }
             }
         }
 
-        stage('2125416B-S5') {
+        stage('2124516b-S5') {
             steps {
                 script {
                     def userInput = input(
-                        id: 'Proceed1', message: 'YOURNAME, after checking security reports, continue the pipeline?',
+                        id: 'Proceed1', message: '2124516b, after checking security reports, continue the pipeline?',
                         parameters: [choice(name: 'Decision', choices: 'Proceed\nAbort', description: '')]
                     )
 
                     if (userInput == 'Abort') {
                         error "Pipeline aborted by user."
                     } else {
-                        echo "2125416B-S5: Approve to continue the pipeline."
+                        echo "2124516b-S5: Approve to continue the pipeline."
                     }
                 }
             }
         }
 
-        stage('2125416B-S6') {
+        stage('2124516b-S6') {
             steps {
-                echo "2125416B-S6: Getting ready for next phase"
+                echo "2124516b-S6: Getting ready for next phase"
             }
         }
     }
