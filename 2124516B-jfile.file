@@ -4,23 +4,23 @@ pipeline {
     stages {
         stage('2125416B-S1') {
             steps {
-                echo "YOURNAME-S1: Release environment is ready."
+                echo "2124516B-S1: Release environment is ready."
             }
         }
 
         stage('2125416B-S2') {
             steps {
-                echo "YOURNAME-S2: Release Windows checked - Continue the pipeline"
+                echo "2124516B-S2: Release Windows checked - Continue the pipeline"
             }
         }
 
         stage('2125416B-S3') {
             steps {
                 script {
-                    // Remove existing container if exists
-                    sh "docker rm -f <your_polite_id>-web-server || true"
-                    // Run new container from your image
-                    sh "docker run -dit --name <your_polite_id>-web-server -p 32700:80 <your_polite_id>-temp-server-image"
+         
+                    bat "docker rm -f 2124516B-web-server || true"
+          
+                    bat "docker run -dit --name 2124516B-web-server -p 32700:80 2124516B-temp-server-image"
                     echo "2125416B-S3: Web Server is setup and running"
                 }
             }
@@ -28,14 +28,14 @@ pipeline {
 
         stage('2125416B-Parallel S4') {
             parallel {
-                stage('YOURNAME-S4A') {
+                stage('2124516B-S4A') {
                     steps {
-                        echo "YOURNAME-S4A: SQL Injection (SQLi) Test – Report Generated"
+                        echo "2124516B-S4A: SQL Injection (SQLi) Test – Report Generated"
                     }
                 }
                 stage('2125416B-S4B') {
                     steps {
-                        echo "YOURNAME-S4B: Cross-Site Scripting (XSS) Test – Report Generated"
+                        echo "2124516B-S4B: Cross-Site Scripting (XSS) Test – Report Generated"
                     }
                 }
             }
